@@ -52,7 +52,12 @@ export default function DashboardPage() {
       router.push('/');
       return;
     }
-    setData(JSON.parse(saved));
+    try {
+      setData(JSON.parse(saved));
+    } catch (e) {
+      console.error("Failed to parse saved data", e);
+      router.push('/');
+    }
   }, [router]);
 
   if (!data) return null;
@@ -67,7 +72,7 @@ export default function DashboardPage() {
             <Badge variant="outline" className="border-accent text-accent px-3 py-1">Success Plan Ready</Badge>
             <h1 className="text-4xl md:text-6xl font-headline font-bold">Your Monetization <span className="text-primary">Success Card</span></h1>
             <p className="text-muted-foreground text-lg max-w-2xl">
-              Based on your unique skill set: <span className="text-foreground font-medium">{data.skills.join(', ')}</span>
+              Based on your unique skill set: <span className="text-foreground font-medium">{data.skills?.join(', ') || 'Your Expertise'}</span>
             </p>
           </div>
           <div className="flex gap-3">
@@ -95,7 +100,7 @@ export default function DashboardPage() {
               </div>
               
               <div className="grid grid-cols-1 gap-4">
-                {data.profitPaths.map((path, i) => (
+                {(data.profitPaths || []).map((path, i) => (
                   <Card key={i} className="bg-card/50 border-border/50 hover:border-primary/50 transition-all group overflow-hidden relative">
                     <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -116,33 +121,35 @@ export default function DashboardPage() {
             </section>
 
             {/* Job Opportunities Section */}
-            <section className="space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center border border-accent/20">
-                  <Briefcase className="w-5 h-5 text-accent" />
+            {data.jobOpportunities && data.jobOpportunities.length > 0 && (
+              <section className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center border border-accent/20">
+                    <Briefcase className="w-5 h-5 text-accent" />
+                  </div>
+                  <h2 className="text-2xl font-bold">Market Opportunities</h2>
                 </div>
-                <h2 className="text-2xl font-bold">Market Opportunities</h2>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {data.jobOpportunities.map((job, i) => (
-                  <Card key={i} className="bg-card/30 border-border/40 hover:bg-card/50 transition-colors">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="text-lg text-foreground flex items-center justify-between">
-                        {job.role}
-                        <Badge variant="secondary" className="text-[10px]">{job.estimatedSalary}</Badge>
-                      </CardTitle>
-                      <CardDescription className="flex items-center gap-1.5">
-                        <Building2 className="w-3 h-3" /> {job.companyType}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground line-clamp-3">{job.matchReason}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </section>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {data.jobOpportunities.map((job, i) => (
+                    <Card key={i} className="bg-card/30 border-border/40 hover:bg-card/50 transition-colors">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg text-foreground flex items-center justify-between">
+                          {job.role}
+                          <Badge variant="secondary" className="text-[10px]">{job.estimatedSalary}</Badge>
+                        </CardTitle>
+                        <CardDescription className="flex items-center gap-1.5">
+                          <Building2 className="w-3 h-3" /> {job.companyType}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground line-clamp-3">{job.matchReason}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Sidebar - Gap Analysis */}
@@ -155,35 +162,37 @@ export default function DashboardPage() {
                 <h2 className="text-2xl font-bold">Gap Analysis</h2>
               </div>
 
-              <Card className="bg-gradient-to-br from-card to-background border-accent/30 relative overflow-hidden">
-                <div className="absolute -right-8 -top-8 w-32 h-32 bg-accent/10 blur-[50px] rounded-full" />
-                <CardHeader>
-                  <CardDescription className="uppercase tracking-widest text-[10px] font-bold">Missing High-Value Skill</CardDescription>
-                  <CardTitle className="text-2xl text-accent">{data.gapAnalysis.highValueSkill}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="p-4 rounded-xl bg-accent/5 border border-accent/10">
-                    <p className="text-sm italic text-accent/80">"{data.gapAnalysis.earningPotentialImpact}"</p>
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-bold flex items-center gap-2">
-                      <Map className="w-4 h-4 text-muted-foreground" />
-                      Learning Roadmap
-                    </h4>
-                    <div className="space-y-3">
-                      {data.gapAnalysis.learningRoadmap.map((step, i) => (
-                        <div key={i} className="flex gap-3">
-                          <div className="h-6 w-6 rounded-full bg-muted flex-shrink-0 flex items-center justify-center text-[10px] font-bold border border-border">
-                            {i + 1}
-                          </div>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{step}</p>
-                        </div>
-                      ))}
+              {data.gapAnalysis && (
+                <Card className="bg-gradient-to-br from-card to-background border-accent/30 relative overflow-hidden">
+                  <div className="absolute -right-8 -top-8 w-32 h-32 bg-accent/10 blur-[50px] rounded-full" />
+                  <CardHeader>
+                    <CardDescription className="uppercase tracking-widest text-[10px] font-bold">Missing High-Value Skill</CardDescription>
+                    <CardTitle className="text-2xl text-accent">{data.gapAnalysis.highValueSkill}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="p-4 rounded-xl bg-accent/5 border border-accent/10">
+                      <p className="text-sm italic text-accent/80">"{data.gapAnalysis.earningPotentialImpact}"</p>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                    
+                    <div className="space-y-4">
+                      <h4 className="text-sm font-bold flex items-center gap-2">
+                        <Map className="w-4 h-4 text-muted-foreground" />
+                        Learning Roadmap
+                      </h4>
+                      <div className="space-y-3">
+                        {(data.gapAnalysis.learningRoadmap || []).map((step, i) => (
+                          <div key={i} className="flex gap-3">
+                            <div className="h-6 w-6 rounded-full bg-muted flex-shrink-0 flex items-center justify-center text-[10px] font-bold border border-border">
+                              {i + 1}
+                            </div>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{step}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
               {/* Quick Wins Card */}
               <Card className="bg-primary/5 border-primary/20">
@@ -195,7 +204,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                   <ul className="text-sm space-y-2 text-muted-foreground">
-                    <li className="flex items-start gap-2">• Update LinkedIn with "{data.skills[0]}" focus</li>
+                    <li className="flex items-start gap-2">• Update LinkedIn with "{data.skills?.[0] || 'your core expertise'}" focus</li>
                     <li className="flex items-start gap-2">• Reach out to 5 target clients/prospects</li>
                     <li className="flex items-start gap-2">• Draft 1 content piece about your expertise</li>
                   </ul>

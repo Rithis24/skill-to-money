@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/skill-monetization-pathfinder.ts';
+import '@/ai/flows/high-value-skill-gap-analyzer-flow.ts';
+import '@/ai/flows/consultation-summary-generator.ts';

@@ -11,10 +11,7 @@ import {
   Map, 
   Zap, 
   CheckCircle2, 
-  Download,
-  Share2,
   Briefcase,
-  DollarSign,
   Building2
 } from "lucide-react";
 import Link from "next/link";
@@ -74,14 +71,6 @@ export default function DashboardPage() {
             <p className="text-muted-foreground text-lg max-w-2xl">
               Based on your unique skill set: <span className="text-foreground font-medium">{data.skills?.join(', ') || 'Your Expertise'}</span>
             </p>
-          </div>
-          <div className="flex gap-3">
-            <Button variant="outline" className="gap-2 border-border hover:bg-muted">
-              <Share2 className="w-4 h-4" /> Share
-            </Button>
-            <Button className="gap-2 bg-primary hover:bg-primary/90">
-              <Download className="w-4 h-4" /> Export PDF
-            </Button>
           </div>
         </div>
 

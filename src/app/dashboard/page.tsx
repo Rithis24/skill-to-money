@@ -12,13 +12,23 @@ import {
   Zap, 
   CheckCircle2, 
   Download,
-  Share2
+  Share2,
+  Briefcase,
+  DollarSign,
+  Building2
 } from "lucide-react";
 import Link from "next/link";
 
 interface Strategy {
   title: string;
   description: string;
+}
+
+interface JobOpportunity {
+  role: string;
+  companyType: string;
+  estimatedSalary: string;
+  matchReason: string;
 }
 
 interface Data {
@@ -28,6 +38,7 @@ interface Data {
     earningPotentialImpact: string;
     learningRoadmap: string[];
   };
+  jobOpportunities: JobOpportunity[];
   skills: string[];
 }
 
@@ -71,8 +82,10 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
-          {/* Main Content Area - Profit Paths */}
-          <div className="lg:col-span-2 space-y-8">
+          {/* Main Content Area - Profit Paths & Job Opportunities */}
+          <div className="lg:col-span-2 space-y-12">
+            
+            {/* Profit Paths Section */}
             <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
@@ -96,6 +109,35 @@ export default function DashboardPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-muted-foreground leading-relaxed">{path.description}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </section>
+
+            {/* Job Opportunities Section */}
+            <section className="space-y-6">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center border border-accent/20">
+                  <Briefcase className="w-5 h-5 text-accent" />
+                </div>
+                <h2 className="text-2xl font-bold">Market Opportunities</h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {data.jobOpportunities.map((job, i) => (
+                  <Card key={i} className="bg-card/30 border-border/40 hover:bg-card/50 transition-colors">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-lg text-foreground flex items-center justify-between">
+                        {job.role}
+                        <Badge variant="secondary" className="text-[10px]">{job.estimatedSalary}</Badge>
+                      </CardTitle>
+                      <CardDescription className="flex items-center gap-1.5">
+                        <Building2 className="w-3 h-3" /> {job.companyType}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground line-clamp-3">{job.matchReason}</p>
                     </CardContent>
                   </Card>
                 ))}

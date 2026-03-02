@@ -9,6 +9,7 @@ import { Send, ArrowLeft, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { skillMonetizationPathfinder } from "@/ai/flows/skill-monetization-pathfinder";
 import { analyzeHighValueSkillGap } from "@/ai/flows/high-value-skill-gap-analyzer-flow";
+import { analyzeJobOpportunities } from "@/ai/flows/job-opportunity-analyzer-flow";
 
 export default function ChatPage() {
   const searchParams = useSearchParams();
@@ -73,7 +74,7 @@ export default function ChatPage() {
       setIsProcessing(true);
       setMessages(prev => [...prev, { 
         role: "bot", 
-        content: "Analyzing your profile against global market trends... Generating your Profit Path and Gap Analysis. This will just take a moment.",
+        content: "Analyzing your profile against global market trends... Generating your Profit Path, Gap Analysis, and Market Opportunities. This will just take a moment.",
         isStreaming: true
       }]);
       
@@ -81,15 +82,17 @@ export default function ChatPage() {
         const allSkills = userData.skills;
         
         // Execute flows in parallel
-        const [monetizationResults, gapAnalysisResults] = await Promise.all([
+        const [monetizationResults, gapAnalysisResults, jobOpportunities] = await Promise.all([
           skillMonetizationPathfinder({ userSkills: allSkills }),
-          analyzeHighValueSkillGap({ existingSkills: allSkills })
+          analyzeHighValueSkillGap({ existingSkills: allSkills }),
+          analyzeJobOpportunities({ skills: allSkills })
         ]);
 
         // Save to local storage for the dashboard
         const dashboardData = {
           profitPaths: monetizationResults.monetizationStrategies,
           gapAnalysis: gapAnalysisResults,
+          jobOpportunities: jobOpportunities.opportunities,
           skills: allSkills,
           consultationHistory: messages.map(m => `${m.role}: ${m.content}`).join('\n')
         };

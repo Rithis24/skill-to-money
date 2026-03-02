@@ -11,10 +11,8 @@ import {
   Map, 
   Zap, 
   CheckCircle2, 
-  ArrowRight, 
   Download,
-  Share2,
-  ChevronRight
+  Share2
 } from "lucide-react";
 import Link from "next/link";
 
@@ -98,9 +96,6 @@ export default function DashboardPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-muted-foreground leading-relaxed">{path.description}</p>
-                      <Button variant="link" className="p-0 h-auto mt-4 text-primary hover:text-primary/80 gap-1 group">
-                        Launch this strategy <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -145,10 +140,6 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   </div>
-
-                  <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90 gap-2 font-bold">
-                    Start Learning Now <ArrowRight className="w-4 h-4" />
-                  </Button>
                 </CardContent>
               </Card>
 

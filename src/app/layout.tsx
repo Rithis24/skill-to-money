@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'SkillScout AI | Monetize Your Potential',
+  title: 'Monetix | Monetize Your Potential',
   description: 'Identify your high-value skills and create a profit roadmap with AI.',
 };
 

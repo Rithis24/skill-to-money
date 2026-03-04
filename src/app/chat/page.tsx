@@ -97,7 +97,7 @@ export default function ChatPage() {
           consultationHistory: messages.map(m => `${m.role}: ${m.content}`).join('\n')
         };
         
-        localStorage.setItem('skillScout_result', JSON.stringify(dashboardData));
+        localStorage.setItem('monetix_result', JSON.stringify(dashboardData));
         
         // Final transition
         setMessages(prev => [...prev, { 
@@ -129,7 +129,7 @@ export default function ChatPage() {
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div className="flex flex-col items-center">
-          <span className="font-bold tracking-tight text-primary">SkillScout AI</span>
+          <span className="font-bold tracking-tight text-primary">Monetix</span>
           <span className="text-[10px] uppercase tracking-widest text-muted-foreground">Monetization Agent</span>
         </div>
         <div className="w-9" /> {/* Spacer */}

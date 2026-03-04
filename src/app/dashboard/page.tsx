@@ -44,7 +44,7 @@ export default function DashboardPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const saved = localStorage.getItem('skillScout_result');
+    const saved = localStorage.getItem('monetix_result');
     if (!saved) {
       router.push('/');
       return;
@@ -221,7 +221,7 @@ export default function DashboardPage() {
 
         <footer className="pt-12 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="text-2xl font-bold font-headline">SkillScout <span className="text-accent">AI</span></span>
+            <span className="text-2xl font-bold font-headline">Monetix</span>
             <div className="h-4 w-px bg-border" />
             <p className="text-xs text-muted-foreground uppercase tracking-widest">© 2024 Monetization Engine</p>
           </div>

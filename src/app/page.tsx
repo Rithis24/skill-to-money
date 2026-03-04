@@ -29,7 +29,7 @@ export default function LandingPage() {
             Empowering the Future of Work
           </div>
           <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-tight text-foreground animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
-            SkillScout <span className="text-accent">AI</span>
+            Monetix
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-lg mx-auto animate-in fade-in slide-in-from-bottom-12 duration-700 delay-200">
             Turn your expertise into a high-performance business. Get your personalized monetization roadmap in minutes.
@@ -79,7 +79,7 @@ export default function LandingPage() {
       </div>
       
       <footer className="absolute bottom-8 text-xs text-muted-foreground tracking-widest uppercase opacity-50">
-        Professional Financial Guidance • Powered by SkillScout AI
+        Professional Financial Guidance • Powered by Monetix
       </footer>
     </main>
   );

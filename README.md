@@ -1,5 +1,7 @@
-# Firebase Studio
+# Monetix
 
-This is a NextJS starter in Firebase Studio.
+Monetix is a Next.js application that identifies your high-value skills and creates a profit roadmap with AI.
 
-To get started, take a look at src/app/page.tsx.
+## Getting Started
+
+To get started, take a look at `src/app/page.tsx`.

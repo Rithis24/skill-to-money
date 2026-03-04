@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'Monetix | Monetize Your Potential',
-  description: 'Identify your high-value skills and create a profit roadmap with AI.',
+  description: 'Identify your high-value skills and create a profit roadmap with AI powered by Monetix.',
 };
 
 export default function RootLayout({

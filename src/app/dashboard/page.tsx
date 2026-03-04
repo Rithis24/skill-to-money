@@ -50,7 +50,19 @@ export default function DashboardPage() {
       return;
     }
     try {
-      setData(JSON.parse(saved));
+      const parsed = JSON.parse(saved);
+      // Ensure all arrays exist to prevent runtime mapping errors on legacy data
+      const safeData: Data = {
+        ...parsed,
+        profitPaths: parsed.profitPaths || [],
+        jobOpportunities: parsed.jobOpportunities || [],
+        skills: parsed.skills || [],
+        gapAnalysis: parsed.gapAnalysis ? {
+          ...parsed.gapAnalysis,
+          learningRoadmap: parsed.gapAnalysis.learningRoadmap || []
+        } : undefined
+      };
+      setData(safeData);
     } catch (e) {
       console.error("Failed to parse saved data", e);
       router.push('/');
@@ -58,6 +70,10 @@ export default function DashboardPage() {
   }, [router]);
 
   if (!data) return null;
+
+  const profitPaths = data.profitPaths || [];
+  const jobOpportunities = data.jobOpportunities || [];
+  const skills = data.skills || [];
 
   return (
     <main className="min-h-screen bg-background p-4 md:p-12 lg:p-16 flex flex-col items-center">
@@ -69,7 +85,7 @@ export default function DashboardPage() {
             <Badge variant="outline" className="border-accent text-accent px-3 py-1">Success Plan Ready</Badge>
             <h1 className="text-4xl md:text-6xl font-headline font-bold">Your Monetization <span className="text-primary">Success Card</span></h1>
             <p className="text-muted-foreground text-lg max-w-2xl">
-              Based on your unique skill set: <span className="text-foreground font-medium">{data.skills?.join(', ') || 'Your Expertise'}</span>
+              Based on your unique skill set: <span className="text-foreground font-medium">{skills.join(', ') || 'Your Expertise'}</span>
             </p>
           </div>
         </div>
@@ -89,7 +105,7 @@ export default function DashboardPage() {
               </div>
               
               <div className="grid grid-cols-1 gap-4">
-                {(data.profitPaths || []).map((path, i) => (
+                {profitPaths.map((path, i) => (
                   <Card key={i} className="bg-card/50 border-border/50 hover:border-primary/50 transition-all group overflow-hidden relative">
                     <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -110,7 +126,7 @@ export default function DashboardPage() {
             </section>
 
             {/* Job Opportunities Section */}
-            {data.jobOpportunities && data.jobOpportunities.length > 0 && (
+            {jobOpportunities.length > 0 && (
               <section className="space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center border border-accent/20">
@@ -120,7 +136,7 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {data.jobOpportunities.map((job, i) => (
+                  {jobOpportunities.map((job, i) => (
                     <Card key={i} className="bg-card/30 border-border/40 hover:bg-card/50 transition-colors">
                       <CardHeader className="pb-2">
                         <CardTitle className="text-lg text-foreground flex items-center justify-between">
@@ -193,7 +209,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                   <ul className="text-sm space-y-2 text-muted-foreground">
-                    <li className="flex items-start gap-2">• Update LinkedIn with "{data.skills?.[0] || 'your core expertise'}" focus</li>
+                    <li className="flex items-start gap-2">• Update LinkedIn with "{skills[0] || 'your core expertise'}" focus</li>
                     <li className="flex items-start gap-2">• Reach out to 5 target clients/prospects</li>
                     <li className="flex items-start gap-2">• Draft 1 content piece about your expertise</li>
                   </ul>
